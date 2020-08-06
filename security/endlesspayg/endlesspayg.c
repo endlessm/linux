@@ -30,6 +30,11 @@ static const struct lsm_id payg_lsmid = {
 	.id   = LSM_ID_ENDLESSPAYG,
 };
 
+bool eospayg_enforcing(void)
+{
+	return paygd_pid != -1;
+}
+
 bool eospayg_skip_name(const char *name)
 {
 	if (paygd_pid == -1)
