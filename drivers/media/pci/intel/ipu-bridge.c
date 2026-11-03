@@ -122,7 +122,6 @@ enum upside_down_match_type {
 
 struct upside_down_match_info {
 	enum upside_down_match_type type;
-	const guid_t guid;
 	const char * const ids[3];
 };
 
@@ -260,7 +259,6 @@ static const struct dmi_system_id upside_down_sensor_dmi_ids[] = {
 		},
 		.driver_data = &(struct upside_down_match_info) {
 			.type = UPSIDE_DOWN_MATCH_DSM,
-			.guid = sensor_module_guid,
 			.ids = { "CJFOE90_B", "BBG809N3A_B", NULL, },
 		},
 	},
@@ -469,7 +467,7 @@ static u32 ipu_bridge_parse_rotation(struct acpi_device *adev,
 			break;
 		case UPSIDE_DOWN_MATCH_DSM:
 			obj = acpi_evaluate_dsm_typed(adev->handle,
-						      &match->guid, 0x00,
+						      &sensor_module_guid, 0x00,
 						      0x01, NULL, ACPI_TYPE_STRING);
 			if (!obj)
 				break;
