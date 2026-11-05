@@ -52,7 +52,7 @@ endif
 # Set to false to skip these dependencies, e.g. for local or CI testing when
 # the companion modules packages are not available.
 #
-do_linux_main_modules_depends ?= true
+do_linux_main_modules_depends ?= false
 export do_linux_main_modules_depends
 ifeq ($(do_linux_main_modules_depends),false)
   $(info II: do_linux_main_modules_depends=false -- skipping linux-main-modules-* dependencies)
