@@ -11,8 +11,11 @@ fi
 depmod -a -F /boot/System.map-$version $version || true
 if [ -d /etc/kernel/postinst.d ] || [ -d /usr/share/kernel/postinst.d ]; then
     cat - >/usr/lib/linux/triggers/$version <<EOF
-DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version \
-    --arg="$image_path" /etc/kernel/postinst.d /usr/share/kernel/postinst.d
+for dir in /etc/kernel/postinst.d /usr/share/kernel/postinst.d; do
+    [ -d "\$dir" ] || continue
+    DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version \\
+        --arg="$image_path" "\$dir"
+done
 EOF
     dpkg-trigger --no-await linux-update-$version
 fi

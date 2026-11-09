@@ -19,8 +19,11 @@ if [ -d /etc/kernel/postrm.d ] || [ -d /usr/share/kernel/postrm.d ]; then
         echo "$0 ... removing pending trigger"
         rm -f /usr/lib/linux/triggers/$version
     fi
-    DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version \
-        --arg=$image_path /etc/kernel/postrm.d /usr/share/kernel/postrm.d
+    for dir in /etc/kernel/postrm.d /usr/share/kernel/postrm.d; do
+        [ -d "$dir" ] || continue
+        DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version \
+            --arg=$image_path "$dir"
+    done
 fi
 
 if [ "$1" = purge ]; then

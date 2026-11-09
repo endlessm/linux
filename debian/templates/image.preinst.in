@@ -14,9 +14,10 @@ if [ "$1" = install ]; then
     touch /usr/lib/modules/$version/.fresh-install
 fi
 
-if [ -d /etc/kernel/preinst.d ] || [ -d /usr/share/kernel/preinst.d ]; then
+for dir in /etc/kernel/preinst.d /usr/share/kernel/preinst.d; do
+    [ -d "$dir" ] || continue
     DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version \
-        --arg=$image_path /etc/kernel/preinst.d /usr/share/kernel/preinst.d
-fi
+        --arg=$image_path "$dir"
+done
 
 exit 0

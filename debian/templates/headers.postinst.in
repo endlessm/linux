@@ -7,9 +7,9 @@ if [ "$1" != configure ]; then
     exit 0
 fi
 
-if [ -d /etc/kernel/header_postinst.d ] || [ -d /usr/share/kernel/header_postinst.d ]; then
-    DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version \
-        /etc/kernel/header_postinst.d /usr/share/kernel/header_postinst.d
-fi
+for dir in /etc/kernel/header_postinst.d /usr/share/kernel/header_postinst.d; do
+    [ -d "$dir" ] || continue
+    DEB_MAINT_PARAMS="$*" run-parts --report --exit-on-error --arg=$version "$dir"
+done
 
 exit 0
